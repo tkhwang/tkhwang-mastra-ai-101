@@ -1,5 +1,8 @@
 import { Agent } from '@mastra/core/agent';
 import { openai } from '@ai-sdk/openai';
+import { getTransactionsTool } from '../tools/get-transactions-tool';
+import { Memory } from '@mastra/memory';
+import { LibSQLStore } from '@mastra/libsql';
 
 export const financialAgent = new Agent({
     name: 'Financial Assistant Agent',
@@ -30,7 +33,12 @@ SUCCESS CRITERIA
 - Achieve high user satisfaction through clear and helpful responses.
 - Maintain user trust by ensuring data privacy and security.`,
     model: openai('gpt-4o'),
-    tools: {},
+    tools: { getTransactionsTool },
+    memory: new Memory({
+        storage: new LibSQLStore({
+            url: 'file:../../memory.db',
+        }),
+    }),
 });
 
 

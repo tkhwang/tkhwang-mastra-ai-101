@@ -6,3 +6,8 @@ dist
 .env
 *.db
 *.db-*
+
+# Mastra / SQLite local memory
+memory.db
+memory.db-shm
+memory.db-wal
